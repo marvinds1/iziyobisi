@@ -1,8 +1,8 @@
 import logging
 import threading
 import time
+from collections.abc import Callable
 from datetime import date, timedelta
-from typing import Callable, Optional
 
 log = logging.getLogger(__name__)
 
@@ -34,7 +34,7 @@ class TTLCache:
 class _CachedSource:
     name = "source"
 
-    def __init__(self, timeout: float, ttl: float, failure_ttl: float, cache: Optional[TTLCache] = None):
+    def __init__(self, timeout: float, ttl: float, failure_ttl: float, cache: TTLCache | None = None):
         self.timeout = timeout
         self.ttl = ttl
         self.failure_ttl = failure_ttl
@@ -75,12 +75,10 @@ class TwitterSource(_CachedSource):
                 import tweepy
 
                 auth = tweepy.OAuth1UserHandler(*self._creds)
-                self._api = tweepy.API(
-                    auth, wait_on_rate_limit=False, retry_count=0, timeout=self.timeout
-                )
+                self._api = tweepy.API(auth, wait_on_rate_limit=False, retry_count=0, timeout=self.timeout)
             return self._api
 
-    def count(self, term: str, day: date) -> Optional[int]:
+    def count(self, term: str, day: date) -> int | None:
         if not self.enabled:
             return None
 
@@ -99,7 +97,7 @@ class TrendsSource(_CachedSource):
 
     name = "google-trends"
 
-    def interest(self, term: str, today: date) -> Optional[float]:
+    def interest(self, term: str, today: date) -> float | None:
         def fetch():
             from pytrends.request import TrendReq
 

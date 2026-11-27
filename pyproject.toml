@@ -1,0 +1,38 @@
+[project]
+name = "iziyobisi"
+version = "1.1.0"
+description = "Flask app that recommends over-the-counter medicines per disease, ranked with a fuzzy-logic rule base."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask>=3.1",
+    "pymysql>=1.1",
+    "scikit-fuzzy>=0.5",
+    "networkx>=3.4",
+    "scipy>=1.14",
+    "numpy>=2.1",
+    "tweepy>=4.14",
+    "pytrends>=4.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"iziyobisi/db.py" = ["S608"]
+"tests/*" = ["S105", "S106"]

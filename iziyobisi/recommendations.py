@@ -1,10 +1,10 @@
 import csv
 import os
 import tempfile
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Iterable, Optional
 
 from .rating import fuzzy_rating
 from .sources import TrendsSource, TwitterSource
@@ -14,7 +14,7 @@ def csv_path(data_dir: str, name: str) -> Path:
     return Path(data_dir) / f"{name}.csv"
 
 
-def read_rows(path: Path) -> Optional[list[list[str]]]:
+def read_rows(path: Path) -> list[list[str]] | None:
     try:
         with path.open(newline="", encoding="utf-8") as fh:
             return [row for row in csv.reader(fh) if row]
@@ -44,7 +44,7 @@ class Ranker:
     trends: TrendsSource
     google_source: str = "twitter"
 
-    def _google_input(self, term: str, today: date) -> Optional[float]:
+    def _google_input(self, term: str, today: date) -> float | None:
         if self.google_source == "trends":
             return self.trends.interest(term, today)
         return self.twitter.count(term, today - timedelta(days=1))

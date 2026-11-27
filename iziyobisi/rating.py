@@ -43,9 +43,7 @@ def _control_system() -> ctrl.ControlSystem:
     rating["low"] = fuzz.trapmf(rating.universe, [0, 0, 30, 35])
     rating["medium"] = fuzz.trapmf(rating.universe, [30, 35, 70, 75])
     rating["high"] = fuzz.trapmf(rating.universe, [70, 75, 101, 101])
-    rules = [
-        ctrl.Rule(google[g] & twitter[t] & twitter2[t2], rating[r]) for g, t, t2, r in RULES
-    ]
+    rules = [ctrl.Rule(google[g] & twitter[t] & twitter2[t2], rating[r]) for g, t, t2, r in RULES]
     return ctrl.ControlSystem(rules)
 
 
